@@ -14,4 +14,9 @@ RewriteRule ^ https://liverexectours.com%{REQUEST_URI} [L,R=301]
 # /index.html -> /
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ https://liverexectours.com/ [L,R=301]
+# SHUTTLES-OFF (Dec 2026): shuttle pages are off the site for now, so send
+# them to the homepage. Temporary (302) so search engines keep the old pages.
+# To bring shuttles back, delete these two lines.
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(shuttles|fury-joshua|oasis|cheltenham)\.html$ https://liverexectours.com/ [L,R=302]
 </IfModule>
