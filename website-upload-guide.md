@@ -2,6 +2,8 @@
 
 *Updated 2026-09-20 after the first quick update (§ 3); first written 2026-08-28 after the first real upload. This file now only covers the upload mechanics — for what's currently on the site, see `CLAUDE.md` in this folder, which is the single source of truth for that.*
 
+> **⚠️ Moved to Enhance on 2026-12-08.** liverexectours.com is now served from BigWetFish's **Enhance** server (152.89.64.109), not the cPanel account on server815. Files live in the `liverexectours.com` folder of the realmoments.co.uk website in the Enhance panel (`https://panel2.bigwetfish.hosting` → Websites → realmoments.co.uk → Files). Joe logs in to Enhance with his own Enhance login (separate from the BigWetFish client area); Claude never types the password. **The cPanel steps below are out of date for the website:** uploading to server815 now changes nothing visitors see. Next upload: use Enhance's file manager, then rewrite this guide from what actually happened. Email (MX, `mail.liverexectours.com`) deliberately stays on server815.
+
 ## 0. Pre-flight — ten seconds, don't skip
 
 From the project folder, run:
