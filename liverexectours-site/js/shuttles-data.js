@@ -20,25 +20,6 @@
 window.LET_SHUTTLES = {
   events: [
     {
-      id: 'fury-joshua',
-      page: 'fury-joshua.html',
-      name: 'Fury v Joshua',
-      category: 'Boxing',
-      place: 'Cardiff',
-      venue: 'Principality Stadium, Cardiff',
-      month: 'DEC',
-      day: '11',
-      dateLabel: 'Fri 11 Dec 2026',
-      blurb: 'Liverpool to the Principality Stadium and back after the fight.',
-      runs: [
-        { key: '2026-12-11', label: 'Fri 11 Dec 2026', cutoff: 'Sun 6 Dec', closes: '2026-12-06' }
-      ],
-      vehicles: {
-        sprinter: { price: '£115', pricePence: 11500, privatePrice: '£1,950', minSeats: 13, bookedSeats: {} },
-        vito: { price: '£150', pricePence: 15000, privatePrice: '£950', minSeats: 5, bookedSeats: {} }
-      }
-    },
-    {
       id: 'cheltenham',
       page: 'cheltenham.html',
       name: 'Cheltenham Gold Cup Day',
