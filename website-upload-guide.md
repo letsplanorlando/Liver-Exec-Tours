@@ -29,6 +29,16 @@ To confirm the right folder: cPanel → **Domains** → find `liverexectours.com
 
 There's no FTP or git-based auto-deploy set up for production — this manual re-zip-and-reupload process is the standard way to update the live site until that changes.
 
+## 0. Enhance (current host since 2026-12-08) — read this first
+
+The live site is the `liverexectours.com` folder of the realmoments.co.uk website in the Enhance panel (https://panel2.bigwetfish.hosting). Sections 1–3 below describe the old cPanel server, which now only holds email and an old backup copy.
+
+Quick flow used on 2026-12-14 (commit `c4104c1`): Claude opens the panel in Joe's Chrome, Joe signs in, and Chrome's View → Developer → Allow JavaScript from Apple Events is ticked. Then, in the panel tab:
+1. Token: `POST /api/orgs/{orgId}/websites/{websiteId}/access-tokens` (same-origin, cookie auth) returns a bearer token for the file daemon.
+2. Files: `/filerd/{serverId}/websites/{websiteId}/fs/<url-encoded path>` with `Authorization: Bearer <token>`. `GET …/fs/<dir>/entries?maxDepth=1&fetchMetadata=true` lists a folder; `GET …/fs/<file>` returns the bytes exactly (hash these to check the live copy hasn't been touched); `POST …/fs/<file>?overwrite=true` with FormData field `file` writes it (201). The ids are in the panel's own network requests.
+3. Fetch each new file from raw.githubusercontent.com at the commit, check its sha256 against git before writing, read it back after, then hash it through https://liverexectours.com/ too.
+4. The webserver is OpenLiteSpeed and honours our `.htaccess` rewrites straight away. Bump the `?v=` on script tags when any JS changes.
+
 ## 3. Quick update — only the files that changed (worked 2026-09-20)
 
 Most updates touch a handful of small files, so skip the big zips. Last upload = git commit `4e34d17` (2026-12-07; shuttles hidden; 18 files sent straight from GitHub raw at that commit to UAPI `Fileman/upload_files` with `overwrite=1`, after checking each file's hash in the browser; no zip). Before that `2601181` (2026-11-12; canonical tags + `.htaccess` redirects; 16 pages + `.htaccess` merged by hand via the UAPI `Fileman/save_file_content` call, keeping cPanel's handler block). Since then `.htaccess` holds our redirect block above cPanel's, and `/index.html` redirects, so hash the homepage at `/`. Before that: git commit `63b10ec` (2026-11-09; 9 files). Before that: `82afa5a` (2026-11-09; 19 files). Before that: `eb1051b` (2026-11-05; full redesign, 28 changed/new files in one zip, extracted over the live folder via the API2 `Fileman::fileop` extract call; server backup zip made first with `fileop` compress). Previous: `8a54af1` (2026-10-19).
