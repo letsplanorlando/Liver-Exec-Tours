@@ -4,7 +4,8 @@
 // still to be decided (grep for "\[" before any upload).
 //
 // Each event has:
-//   page      the event's own page
+//   page      the event's own page, or null for an enquiry-only event
+//             (its card asks for a price on WhatsApp instead)
 //   runs      the dates it runs. One for a single event, one per night for
 //             a residency (Oasis). Each run has its cut-off: 5 days before,
 //             so people can arrange other transport if it doesn't fill.
@@ -17,8 +18,64 @@
 // Reserving is free; once a run is confirmed we send payment links. The
 // whole-vehicle private option always stays on offer — overflow can go to
 // partner firms.
+// Sprinter and Vito, prices on enquiry (no seat price set yet).
+function ON_REQUEST() {
+  return {
+    sprinter: { price: null, pricePence: 0, privatePrice: null, minSeats: 13, bookedSeats: {} },
+    vito: { price: null, pricePence: 0, privatePrice: null, minSeats: 5, bookedSeats: {} }
+  };
+}
+
 window.LET_SHUTTLES = {
   events: [
+    {
+      id: 'nba-manchester',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'NBA Manchester Game',
+      category: 'Basketball',
+      place: 'Manchester',
+      venue: 'Co-op Live, Manchester',
+      month: 'JAN',
+      day: '17',
+      dateLabel: 'Sun 17 Jan 2027',
+      blurb: 'Spurs v Pelicans at Co-op Live. Liverpool to the arena and home after the final buzzer.',
+      runs: [
+        { key: '2027-01-17', label: 'Sun 17 Jan 2027', cutoff: 'Tue 12 Jan', closes: '2027-01-12' }
+      ],
+      vehicles: ON_REQUEST()
+    },
+    {
+      id: 'charli-xcx',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Charli XCX',
+      category: 'Music',
+      place: 'Manchester',
+      venue: 'Co-op Live, Manchester',
+      month: 'FEB',
+      day: '17',
+      dateLabel: 'Wed 17 Feb 2027',
+      blurb: 'Liverpool to Co-op Live and home after the show.',
+      runs: [
+        { key: '2027-02-17', label: 'Wed 17 Feb 2027', cutoff: 'Fri 12 Feb', closes: '2027-02-12' }
+      ],
+      vehicles: ON_REQUEST()
+    },
+    {
+      id: 'england-scotland',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'England v Scotland',
+      category: 'Rugby',
+      place: 'London',
+      venue: 'Allianz Stadium, Twickenham',
+      month: 'MAR',
+      day: '13',
+      dateLabel: 'Sat 13 Mar 2027',
+      blurb: 'Six Nations, final weekend. Liverpool to Twickenham and back after the match.',
+      runs: [
+        { key: '2027-03-13', label: 'Sat 13 Mar 2027', cutoff: 'Mon 8 Mar', closes: '2027-03-08' }
+      ],
+      vehicles: ON_REQUEST()
+    },
     {
       id: 'cheltenham',
       page: 'cheltenham.html',
@@ -34,10 +91,80 @@ window.LET_SHUTTLES = {
         { key: '2027-03-19', label: 'Fri 19 Mar 2027', cutoff: 'Sun 14 Mar', closes: '2027-03-14' }
       ],
       vehicles: {
-        // Whole-vehicle price = 15 Sprinter seats / 5 Vito seats (Joe, 2026-11-09).
-        sprinter: { price: '£95', pricePence: 9500, privatePrice: '£1,425', minSeats: 13, bookedSeats: {} },
-        vito: { price: '£105', pricePence: 10500, privatePrice: '£525', minSeats: 5, bookedSeats: {} }
+        // Prices on enquiry since 2026-12-14 (Joe). Were: Sprinter £95 a seat / £1,425 whole,
+        // Vito £105 / £525. Put the price strings back to show them again.
+        sprinter: { price: null, pricePence: 0, privatePrice: null, minSeats: 13, bookedSeats: {} },
+        vito: { price: null, pricePence: 0, privatePrice: null, minSeats: 5, bookedSeats: {} }
       }
+    },
+    {
+      id: 'grand-national',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Grand National Day',
+      category: 'Racing',
+      place: 'Aintree',
+      venue: 'Aintree Racecourse, Liverpool',
+      month: 'APR',
+      day: '10',
+      dateLabel: 'Sat 10 Apr 2027',
+      blurb: 'Straight to Aintree and home after the last race. No queues, no parking.',
+      runs: [
+        { key: '2027-04-10', label: 'Sat 10 Apr 2027', cutoff: 'Mon 5 Apr', closes: '2027-04-05' }
+      ],
+      vehicles: ON_REQUEST()
+    },
+    {
+      id: 'teddy-swims',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Teddy Swims',
+      category: 'Music',
+      place: 'Manchester',
+      venue: 'Co-op Live, Manchester',
+      month: 'APR',
+      day: '16–18',
+      dateLabel: '3 nights, 16–18 Apr 2027',
+      blurb: 'Pick your night. Liverpool to Co-op Live and home after the show.',
+      runs: [
+        { key: '2027-04-16', label: 'Fri 16 Apr 2027', cutoff: 'Sun 11 Apr', closes: '2027-04-11' },
+        { key: '2027-04-17', label: 'Sat 17 Apr 2027', cutoff: 'Mon 12 Apr', closes: '2027-04-12' },
+        { key: '2027-04-18', label: 'Sun 18 Apr 2027', cutoff: 'Tue 13 Apr', closes: '2027-04-13' }
+      ],
+      vehicles: ON_REQUEST()
+    },
+    {
+      id: 'gracie-abrams',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Gracie Abrams',
+      category: 'Music',
+      place: 'Manchester',
+      venue: 'Co-op Live, Manchester',
+      month: 'APR',
+      day: '22–25',
+      dateLabel: '3 nights, 22–25 Apr 2027',
+      blurb: 'Pick your night. Liverpool to Co-op Live and home after the show.',
+      runs: [
+        { key: '2027-04-22', label: 'Thu 22 Apr 2027', cutoff: 'Sat 17 Apr', closes: '2027-04-17' },
+        { key: '2027-04-24', label: 'Sat 24 Apr 2027', cutoff: 'Mon 19 Apr', closes: '2027-04-19' },
+        { key: '2027-04-25', label: 'Sun 25 Apr 2027', cutoff: 'Tue 20 Apr', closes: '2027-04-20' }
+      ],
+      vehicles: ON_REQUEST()
+    },
+    {
+      id: 'tame-impala',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Tame Impala',
+      category: 'Music',
+      place: 'Manchester',
+      venue: 'Co-op Live, Manchester',
+      month: 'MAY',
+      day: '28–29',
+      dateLabel: '2 nights, 28–29 May 2027',
+      blurb: 'Pick your night. Liverpool to Co-op Live and home after the show.',
+      runs: [
+        { key: '2027-05-28', label: 'Fri 28 May 2027', cutoff: 'Sun 23 May', closes: '2027-05-23' },
+        { key: '2027-05-29', label: 'Sat 29 May 2027', cutoff: 'Mon 24 May', closes: '2027-05-24' }
+      ],
+      vehicles: ON_REQUEST()
     },
     {
       id: 'oasis',
@@ -64,10 +191,28 @@ window.LET_SHUTTLES = {
         { key: '2027-06-26', label: 'Sat 26 Jun 2027', cutoff: 'Mon 21 Jun', closes: '2027-06-21' }
       ],
       vehicles: {
-        // Whole-vehicle price = 15 Sprinter seats / 5 Vito seats (Joe, 2026-11-09).
-        sprinter: { price: '£39.99', pricePence: 3999, privatePrice: '£599.85', minSeats: 13, bookedSeats: {} },
-        vito: { price: '£59.99', pricePence: 5999, privatePrice: '£299.95', minSeats: 5, bookedSeats: {} }
+        // Prices on enquiry since 2026-12-14 (Joe). Were: Sprinter £39.99 a seat / £599.85 whole,
+        // Vito £59.99 / £299.95. Put the price strings back to show them again.
+        sprinter: { price: null, pricePence: 0, privatePrice: null, minSeats: 13, bookedSeats: {} },
+        vito: { price: null, pricePence: 0, privatePrice: null, minSeats: 5, bookedSeats: {} }
       }
+    },
+    {
+      id: 'sam-fender',
+      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      name: 'Sam Fender',
+      category: 'Music',
+      place: 'Cardiff',
+      venue: 'Principality Stadium, Cardiff',
+      month: 'JUN',
+      day: '10–12',
+      dateLabel: '2 nights, 10 & 12 Jun 2027',
+      blurb: 'Liverpool to the Principality Stadium and home after the show.',
+      runs: [
+        { key: '2027-06-10', label: 'Thu 10 Jun 2027', cutoff: 'Sat 5 Jun', closes: '2027-06-05' },
+        { key: '2027-06-12', label: 'Sat 12 Jun 2027', cutoff: 'Mon 7 Jun', closes: '2027-06-07' }
+      ],
+      vehicles: ON_REQUEST()
     }
   ]
 };

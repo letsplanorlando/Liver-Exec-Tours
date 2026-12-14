@@ -11,9 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
   (shuttles.events || []).forEach(function (ev) {
     var runs = shuttles.openRuns ? shuttles.openRuns(ev) : ev.runs;
     if (!runs.length) return;
-    var prices = ['sprinter', 'vito'].filter(function (k) { return ev.vehicles[k]; }).map(function (k) {
-      return NAMES[k] + ' ' + ev.vehicles[k].price;
-    }).join(' · ');
+    var keys = ['sprinter', 'vito'].filter(function (k) { return ev.vehicles[k]; });
+    var priced = keys.filter(function (k) { return ev.vehicles[k].price; });
+    var prices = priced.length
+      ? priced.map(function (k) { return NAMES[k] + ' ' + ev.vehicles[k].price; }).join(' · ') + ' a seat'
+      : keys.map(function (k) { return NAMES[k]; }).join(' or ') + ' · enquire for prices';
 
     var card = document.createElement('article');
     card.className = 'event-card';
@@ -34,8 +36,18 @@ document.addEventListener('DOMContentLoaded', function () {
     card.querySelector('.event-card-head p').textContent = ev.category + ' · ' + ev.place + ' · ' + ev.dateLabel;
     card.querySelector('.event-card-head h3').textContent = ev.name;
     card.querySelector('.event-card-body > p').textContent = ev.blurb || '';
-    card.querySelector('.event-price small').textContent = prices + ' a seat';
-    card.querySelector('.event-card-foot a').href = ev.page;
+    card.querySelector('.event-price small').textContent = prices;
+    var btn = card.querySelector('.event-card-foot a');
+    if (ev.page) {
+      btn.href = ev.page;
+    } else {
+      // Enquiry-only event: ask for a price on WhatsApp.
+      btn.textContent = 'Enquire';
+      btn.target = '_blank';
+      btn.rel = 'noopener';
+      btn.href = 'https://wa.me/447808299060?text=' + encodeURIComponent(
+        'Hi, could I get a price for the ' + ev.name + ' shuttle (' + ev.dateLabel + ')?\nNumber of seats: \nSprinter or Vito: ');
+    }
     list.insertBefore(card, first);
   });
 });

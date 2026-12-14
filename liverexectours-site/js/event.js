@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.className = 'seat-vehicle';
       btn.setAttribute('data-vehicle', key);
       btn.setAttribute('aria-pressed', key === current ? 'true' : 'false');
-      btn.textContent = VEHICLES[key].name + ' · ' + VEHICLES[key].seats.length + ' seats · ' + ev.vehicles[key].price;
+      btn.textContent = VEHICLES[key].name + ' · ' + VEHICLES[key].seats.length + ' seats' + (ev.vehicles[key].price ? ' · ' + ev.vehicles[key].price : '');
       btn.addEventListener('click', function () {
         current = key;
         choice.querySelectorAll('[data-vehicle]').forEach(function (b) {
@@ -198,6 +198,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function total() {
     var d = seatData();
+    if (!d.price) return '';
     return d.pricePence ? money(picked.length * d.pricePence) : picked.length + ' × ' + d.price;
   }
 
@@ -207,7 +208,7 @@ document.addEventListener('DOMContentLoaded', function () {
       summary.textContent = left + ' seats left on the ' + vehicle().name;
     } else {
       summary.textContent = picked.length + (picked.length === 1 ? ' seat' : ' seats') +
-        ' selected (' + picked.join(', ') + ') · ' + total() + ' return';
+        ' selected (' + picked.join(', ') + ')' + (total() ? ' · ' + total() + ' return' : ' · we\'ll send you a price');
     }
   }
 

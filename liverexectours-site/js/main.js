@@ -285,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
     set('name', ev.name);
     set('place', ev.place);
     set('dateLabel', ev.dateLabel);
-    set('price', cheapest.price);
+    set('priceLine', cheapest.price ? 'from ' + cheapest.price + ' a seat' : 'Sprinter or Vito, enquire for prices');
     set('minSeats', String(main.minSeats));
     set('booked', String(booked));
     set('capacity', String(capacity));
@@ -293,7 +293,20 @@ document.addEventListener('DOMContentLoaded', function () {
     var fill = box.querySelector('[data-ev="fill"]');
     if (fill) fill.style.width = Math.round(booked / capacity * 100) + '%';
     var link = box.querySelector('[data-ev-link]');
-    if (link) link.href = ev.page + '#book-seat';
+    var meter = box.querySelector('.seat-meter');
+    if (ev.page) {
+      if (link) link.href = ev.page + '#book-seat';
+    } else {
+      // Enquiry-only event: no seat map, so no meter; the button asks for a price.
+      if (meter) meter.hidden = true;
+      if (link) {
+        link.textContent = 'Enquire';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.href = 'https://wa.me/447808299060?text=' + encodeURIComponent(
+          'Hi, could I get a price for the ' + ev.name + ' shuttle (' + ev.dateLabel + ')?\nNumber of seats: \nSprinter or Vito: ');
+      }
+    }
   })();
 
   // ---- FAQ accordion ------------------------------------------------
