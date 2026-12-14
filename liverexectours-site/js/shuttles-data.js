@@ -30,7 +30,7 @@ window.LET_SHUTTLES = {
   events: [
     {
       id: 'nba-manchester',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'nba-manchester.html',
       name: 'NBA Manchester Game',
       category: 'Basketball',
       place: 'Manchester',
@@ -46,7 +46,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'charli-xcx',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'charli-xcx.html',
       name: 'Charli XCX',
       category: 'Music',
       place: 'Manchester',
@@ -62,7 +62,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'england-scotland',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'england-scotland.html',
       name: 'England v Scotland',
       category: 'Rugby',
       place: 'London',
@@ -99,7 +99,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'grand-national',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'grand-national.html',
       name: 'Grand National Day',
       category: 'Racing',
       place: 'Aintree',
@@ -115,7 +115,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'teddy-swims',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'teddy-swims.html',
       name: 'Teddy Swims',
       category: 'Music',
       place: 'Manchester',
@@ -133,7 +133,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'gracie-abrams',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'gracie-abrams.html',
       name: 'Gracie Abrams',
       category: 'Music',
       place: 'Manchester',
@@ -151,7 +151,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'tame-impala',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'tame-impala.html',
       name: 'Tame Impala',
       category: 'Music',
       place: 'Manchester',
@@ -199,7 +199,7 @@ window.LET_SHUTTLES = {
     },
     {
       id: 'sam-fender',
-      page: null, // no page of its own: the card's button asks for a price on WhatsApp
+      page: 'sam-fender.html',
       name: 'Sam Fender',
       category: 'Music',
       place: 'Cardiff',
